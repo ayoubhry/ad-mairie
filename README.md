@@ -7,7 +7,8 @@
 ![License](https://img.shields.io/badge/Licence-MIT-16a34a?style=flat-square)
 
 > **🌐 Version Web (GitHub Pages) :** [https://ayoubhry.github.io/sio-mairie-conde/](https://ayoubhry.github.io/ad-mairie/)  
-> **💼 Portfolio :** [https://ayoubhry.github.io/portfolio/](https://ayoubhry.github.io/portfolio/) · **📚 Documentation SISR :** [https://ayoubhry.github.io/docs/](https://ayoubhry.github.io/docs/)
+> **💼 Portfolio :** [https://ayoubhry.github.io/portfolio/](https://ayoubhry.github.io/portfolio/) ·
+> **📚 Documentation SISR :** [https://ayoubhry.github.io/docs/](https://ayoubhry.github.io/docs/)
 
 ---
 
