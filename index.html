@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projet SIO-Mairie : Condé en Normandie — Ayoub Houraoui</title>
+  <meta name="description" content="Compte rendu technique du projet BTS SIO SISR : déploiement du système d'information de la mairie de Condé en Normandie (Active Directory, VLAN, DHCP/DNS, Intranet, DMZ Web, Stockage SMB)." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,500;0,6..12,600;1,6..12,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ░░ TOPBAR MOBILE ░░ -->
+  <header class="topbar">
+    <span class="topbar__logo">Condé<span>.</span>SIO</span>
+    <div class="topbar__right">
+      <button class="theme-toggle" id="themeToggleMobile" aria-label="Changer de thème">
+        <i class="fa-solid fa-sun"  id="iconSunMobile"></i>
+        <i class="fa-solid fa-moon" id="iconMoonMobile"></i>
+      </button>
+      <button class="topbar__burger" id="burgerBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ░░ OVERLAY MOBILE ░░ -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ░░ SIDEBAR ░░ -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo__mark">
+          <i class="fa-solid fa-landmark"></i>
+        </div>
+        <div>
+          <div class="sidebar-logo__text">Condé<span>.</span>SIO</div>
+        </div>
+      </div>
+      <p class="sidebar-subtitle">Projet Mairie · BTS SIO SISR</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-links-ext">
+        <a href="https://ayoubhry.github.io/portfolio/" class="nav-back">
+          <i class="fa-solid fa-arrow-left"></i> Retour au portfolio
+        </a>
+        <a href="https://ayoubhry.github.io/docs/" class="nav-back">
+          <i class="fa-solid fa-book"></i> Voir Ayoub.docs
+        </a>
+      </div>
+
+      <div class="nav-section-title">Présentation</div>
+      <div class="nav-group">
+        <button class="nav-item active" data-target="accueil">
+          <i class="fa-solid fa-house"></i> Vue d'ensemble
+        </button>
+        <button class="nav-item" data-target="environnement">
+          <i class="fa-solid fa-server"></i> Environnement
+        </button>
+      </div>
+
+      <div class="nav-section-title">Notes de service</div>
+      <div class="nav-group">
+        <button class="nav-item" data-target="ns1">
+          <i class="fa-solid fa-sitemap"></i> NS1 — Réseau &amp; AD
+        </button>
+        <button class="nav-item" data-target="ns2">
+          <i class="fa-solid fa-globe"></i> NS2 — Intranet
+        </button>
+        <button class="nav-item" data-target="ns4">
+          <i class="fa-solid fa-shield-halved"></i> NS4 — Site Web DMZ
+        </button>
+        <button class="nav-item" data-target="ns5">
+          <i class="fa-solid fa-hard-drive"></i> NS5 — Stockage SMB
+        </button>
+      </div>
+
+      <div class="nav-section-title">Bilan &amp; Livrables</div>
+      <div class="nav-group">
+        <button class="nav-item" data-target="erreurs">
+          <i class="fa-solid fa-bug"></i> Erreurs &amp; Solutions
+        </button>
+        <button class="nav-item" data-target="bilan">
+          <i class="fa-solid fa-award"></i> Compétences &amp; Captures
+        </button>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème">
+        <i class="fa-solid fa-sun"  id="iconSun"></i>
+        <i class="fa-solid fa-moon" id="iconMoon"></i>
+      </button>
+      <div class="sidebar-socials">
+        <a href="mailto:ayoub.houraoui.contact@gmail.com" aria-label="Email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+        <a href="https://fr.linkedin.com/in/ayoub-houraoui" target="_blank" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <a href="https://github.com/ayoubhry/sio-mairie-conde" target="_blank" aria-label="Dépôt GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ░░ CONTENU ░░ -->
+  <div class="content-wrapper">
+    <main class="content-container">
+
+      <!-- ══════════════════════════════════════════════════
+           1. ACCUEIL / VUE D'ENSEMBLE
+      ═══════════════════════════════════════════════════ -->
+      <section id="accueil" class="content-section active">
+        <div class="page-header" data-animate>
+          <div class="page-header__label">Projet BTS SIO · Option SISR</div>
+          <h1>SIO-Mairie : Condé en Normandie</h1>
+          <p>Conception et déploiement complet du système d'information d'une collectivité territoriale fictive : <strong>adressage réseau, annuaire Active Directory, DHCP/DNS, stockage sécurisé, intranet et site web public en DMZ</strong>.</p>
+        </div>
+
+        <div class="page-tags" data-animate>
+          <span class="page-tag">Windows Server 2016</span>
+          <span class="page-tag">Active Directory</span>
+          <span class="page-tag">PowerShell</span>
+          <span class="page-tag">Cisco Packet Tracer</span>
+          <span class="page-tag">DMZ &amp; ACL</span>
+          <span class="page-tag">SMB / NTFS</span>
+        </div>
+
+        <div class="stats-grid" data-animate>
+          <div class="stat-card">
+            <div class="stat-card__value">14</div>
+            <div class="stat-card__label">Services municipaux (1 VLAN par service)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__value">63</div>
+            <div class="stat-card__label">Postes &amp; utilisateurs automatisés</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__value">4</div>
+            <div class="stat-card__label">Notes de service (NS1, NS2, NS4, NS5)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__value">6</div>
+            <div class="stat-card__label">Incidents diagnostiqués &amp; résolus</div>
+          </div>
+        </div>
+
+        <h2 data-animate>Le projet en un coup d'œil</h2>
+        <p data-animate>Ce projet met en situation réelle la création de l'infrastructure informatique de la mairie de <strong>Condé en Normandie</strong>. L'objectif est de fournir aux agents municipaux un environnement de travail fiable, cloisonné et automatisé, tout en exposant un site web public sécurisé vers Internet.</p>
+
+        <div class="category-grid" data-animate>
+          <div class="category-card" data-target="ns1">
+            <div class="category-card__icon category-card__icon--blue">
+              <i class="fa-solid fa-sitemap"></i>
+            </div>
+            <div class="category-card__body">
+              <div class="category-card__title">NS1 — Réseau &amp; Annuaire AD</div>
+              <div class="category-card__desc">Plan d'adressage 14 VLANs, charte de nommage, script PowerShell AD, DNS et DHCP.</div>
+            </div>
+          </div>
+          <div class="category-card" data-target="ns2">
+            <div class="category-card__icon category-card__icon--green">
+              <i class="fa-solid fa-globe"></i>
+            </div>
+            <div class="category-card__body">
+              <div class="category-card__title">NS2 — Serveur Web Intranet</div>
+              <div class="category-card__desc">Maquette Cisco 3560, routage inter-VLAN, relais DHCP et accès HTTP interne.</div>
+            </div>
+          </div>
+          <div class="category-card" data-target="ns4">
+            <div class="category-card__icon category-card__icon--orange">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="category-card__body">
+              <div class="category-card__title">NS4 — Site Web Public en DMZ</div>
+              <div class="category-card__desc">Architecture 3 tiers, haute disponibilité (NAT rotary) et filtrage strict par ACL.</div>
+            </div>
+          </div>
+          <div class="category-card" data-target="ns5">
+            <div class="category-card__icon category-card__icon--purple">
+              <i class="fa-solid fa-hard-drive"></i>
+            </div>
+            <div class="category-card__body">
+              <div class="category-card__title">NS5 — Stockage &amp; Partages</div>
+              <div class="category-card__desc">Espaces communs et personnels (lecteur H:), droits NTFS, ABE et piste DFS.</div>
+            </div>
+          </div>
+        </div>
+
+        <h2 data-animate>Schéma logique global</h2>
+        <div class="arch-box" data-animate>
+<pre>                    ┌─────────────────────────┐
+                    │        INTERNET         │
+                    │  Public : 203.0.113.100 │
+                    └────────────┬────────────┘
+                                 │ ACL WAN-IN (HTTP/HTTPS uniquement)
+                    ┌────────────▼────────────┐
+                    │ Routeur bordure R-CONDE │ (NAT Rotary)
+                    └─────┬─────────────┬─────┘
+        ACL DMZ-IN        │             │       Transit : 172.33.111.0/30
+        (pas vers LAN)    │             │       ACL LAN-IN (SQL VLAN 40 seul)
+     ┌────────────────────▼───┐     ┌───▼──────────────────────────────┐
+     │   DMZ 172.33.110.0/24  │     │    Switch Central Cisco 3560     │
+     │  • Web 1 (.10)         │     │  Routage inter-VLAN (10 à 140)   │
+     │  • Web 2 (.11)         │     └───┬──────────────────────────┬───┘
+     │  • SQL   (.20)         │         │                          │
+     └────────────────────────┘  ┌──────▼──────────┐     ┌─────────▼──────────┐
+                                 │ VLAN 40 (SI)    │     │ 13 autres VLANs    │
+                                 │ 172.33.99.0/24  │     │ 172.33.96..109/24  │
+                                 │ • AD/DNS/DHCP   │     │ • 63 postes agents │
+                                 │   (.10) + SMB   │     │ • IP par DHCP      │
+                                 │ • Intranet (.12)│     │ • Lecteur H:       │
+                                 └─────────────────┘     └────────────────────┘</pre>
+        </div>
+
+        <div class="callout info" data-animate>
+          <div class="callout__icon"><i class="fa-solid fa-circle-info"></i></div>
+          <div class="callout__body">
+            <div class="callout__title">Accessibilité du dépôt</div>
+            <p>Toutes les commandes PowerShell présentées sur ce site sont copiables en un clic. Les scripts complets, configurations Cisco et captures de validation sont rangés dans les dossiers <code>scripts/</code>, <code>packet-tracer/</code> et <code>captures/</code> du dépôt GitHub.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════
+           2. ENVIRONNEMENT
+      ═══════════════════════════════════════════════════ -->
+      <section id="environnement" class="content-section">
+        <div class="page-header" data-animate>
+          <div class="page-header__label">Infrastructure de travail</div>
+          <h1>Environnement technique</h1>
+          <p>Détails de la plateforme virtualisée et des outils utilisés pour déployer, automatiser et valider l'infrastructure.</p>
+        </div>
+
+        <div class="table-responsive" data-animate>
+          <table>
+            <thead>
+              <tr><th>Composant</th><th>Spécification</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Serveur principal</strong></td>
+                <td>VM Windows Server 2016 sous VirtualBox — Nom d'hôte <code>Conde</code></td>
+              </tr>
+              <tr>
+                <td><strong>Domaine Active Directory</strong></td>
+                <td>DNS : <code>conde.local</code> — NetBIOS : <code>ADCONDE</code></td>
+              </tr>
+              <tr>
+                <td><strong>Carte « Ethernet » (Réseau interne)</strong></td>
+                <td>IP fixe <code>172.33.99.10/24</code> (VLAN 40 — Système d'information)</td>
+              </tr>
+              <tr>
+                <td><strong>Carte « Ethernet 2 » (NAT)</strong></td>
+                <td>IP DHCP <code>10.0.3.15</code> (accès Internet uniquement, sans enregistrement DNS interne)</td>
+              </tr>
+              <tr>
+                <td><strong>Simulation réseau</strong></td>
+                <td>Cisco Packet Tracer — Maquette commutateur L3, intranet (NS2) et DMZ 3 tiers (NS4)</td>
+              </tr>
+              <tr>
+                <td><strong>Automatisation</strong></td>
+                <td>Scripts PowerShell : <code>NS1_Annuaire_AD.ps1</code> et <code>NS5_Stockage.ps1</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout note" data-animate>
+          <div class="callout__icon"><i class="fa-solid fa-lightbulb"></i></div>
+          <div class="callout__body">
+            <div class="callout__title">Pourquoi deux cartes réseau sur le serveur ?</div>
+            <p>La carte <strong>Ethernet</strong> isole le trafic interne de la mairie (AD, DNS, DHCP, partages SMB), tandis que la carte <strong>Ethernet 2</strong> en mode NAT permet au serveur d'accéder à Internet (mises à jour, redirecteur DNS <code>8.8.8.8</code>) sans exposer le réseau local.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════
+           3. NS1 : ADRESSAGE, NOMMAGE, ANNUAIRE
+      ═══════════════════════════════════════════════════ -->
+      <section id="ns1" class="content-section">
+        <div class="page-header" data-animate>
+          <div class="page-header__label">Note de service NS1</div>
+          <h1>Adressage, nommage et annuaire AD</h1>
+          <p>Segmentation réseau des 14 services municipaux, standardisation du parc informatique et déploiement automatisé de l'Active Directory, du DNS et du DHCP.</p>
+        </div>
+
+        <div class="page-tags" data-animate>
+          <span class="page-tag">14 VLANs</span>
+          <span class="page-tag">Active Directory</span>
+          <span class="page-tag">DNS / DHCP</span>
+          <span class="page-tag">PowerShell</span>
+        </div>
+
+        <h2 data-animate>3.1 Politique d'adressage</h2>
+        <p data-animate>À partir du réseau initial <code>172.33.0.0/16</code>, la plage attribuée à l'équipe Condé s'étend de <code>172.33.96.0</code> à <code>172.33.127.255</code> (masque <code>255.255.224.0</code>). Chaque service dispose de son propre VLAN en <code>/24</code> avec une passerelle en <code>.1</code>.</p>
+
+        <div class="table-responsive" data-animate>
+          <table>
+            <thead>
+              <tr><th>VLAN</th><th>Service</th><th>Réseau</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>10</code></td><td>Direction Générale</td><td><code>172.33.96.0/24</code></td></tr>
+              <tr><td><code>20</code></td><td>Cabinet du Maire</td><td><code>172.33.97.0/24</code></td></tr>
+              <tr><td><code>30</code></td><td>Ressources Humaines</td><td><code>172.33.98.0/24</code></td></tr>
+              <tr><td><code>40</code></td><td>Système d'information</td><td><code>172.33.99.0/24</code></td></tr>
+              <tr><td><code>50</code></td><td>Modernisation / Relations usagers</td><td><code>172.33.100.0/24</code></td></tr>
+              <tr><td><code>60</code></td><td>Urbanisme</td><td><code>172.33.101.0/24</code></td></tr>
+              <tr><td><code>70</code></td><td>Espaces verts</td><td><code>172.33.102.0/24</code></td></tr>
+              <tr><td><code>80</code></td><td>Voirie / Stationnement</td><td><code>172.33.103.0/24</code></td></tr>
+              <tr><td><code>90</code></td><td>Musées</td><td><code>172.33.104.0/24</code></td></tr>
+              <tr><td><code>100</code></td><td>Animation</td><td><code>172.33.105.0/24</code></td></tr>
+              <tr><td><code>110</code></td><td>Grands projets culturels</td><td><code>172.33.106.0/24</code></td></tr>
+              <tr><td><code>120</code></td><td>Éducation</td><td><code>172.33.107.0/24</code></td></tr>
+              <tr><td><code>130</code></td><td>Solidarité</td><td><code>172.33.108.0/24</code></td></tr>
+              <tr><td><code>140</code></td><td>Sport / Vie associative</td><td><code>172.33.109.0/24</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p data-animate><strong>Réseaux supplémentaires :</strong> DMZ <code>172.33.110.0/24</code> et lien de transit routeur <code>172.33.111.0/30</code>.</p>
+
+        <h2 data-animate>3.2 Charte de nommage</h2>
+        <p data-animate>Format retenu pour l'ensemble des <strong>63 postes</strong> : <code>CDE-&lt;SERVICE&gt;-&lt;FONCTION&gt;-01</code>. Le compte utilisateur et l'objet ordinateur portent le même identifiant pour simplifier le suivi du parc.</p>
+        <ul data-animate>
+          <li><code>CDE-DG-DG-01</code> : Directeur Général</li>
+          <li><code>CDE-SI-TR-01</code> : Technicien réseau</li>
+          <li><code>CDE-RH-SEC-01</code> : Secrétaire RH</li>
+        </ul>
+
+        <h2 data-animate>3.3 Création du domaine : erreurs rencontrées</h2>
+        <div class="callout danger" data-animate>
+          <div class="callout__icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <div class="callout__body">
+            <div class="callout__title">Erreur 1 — Nom de domaine NetBIOS déjà utilisé</div>
+            <p><strong>Cause :</strong> Le serveur s'appelait <code>Conde</code>, soit le même nom que le NetBIOS choisi pour le domaine.<br />
+            <strong>Solution :</strong> Modifier le nom NetBIOS du domaine en <code>ADCONDE</code>.</p>
+          </div>
+        </div>
+
+        <div class="callout danger" data-animate>
+          <div class="callout__icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <div class="callout__body">
+            <div class="callout__title">Erreur 2 — Redémarrage en attente</div>
+            <p>Message « Un changement de rôle est en cours ou cet ordinateur doit être redémarré » lors de la vérification des prérequis.<br />
+            <strong>Solution :</strong> Annuler l'assistant, redémarrer le serveur, puis relancer la promotion.</p>
+          </div>
+        </div>
+
+        <p data-animate><strong>Vérification :</strong></p>
+        <div class="code-block" data-animate>
+          <div class="code-header">
+            <span class="lang-badge"><i class="fa-brands fa-windows"></i> PowerShell</span>
+            <button class="copy-btn"><i class="fa-regular fa-copy"></i> Copier</button>
+          </div>
+          <pre><code>Get-ADDomain | Select-Object DNSRoot, NetBIOSName</code></pre>
+        </div>
+        <p data-animate><strong>Résultat attendu :</strong> <code>conde.local</code> et <code>ADCONDE</code>.</p>
+
+        <h2 data-animate>3.4 Déploiement de l'annuaire (script NS1)</h2>
+        <p data-animate>Exécution en PowerShell administrateur depuis le dossier contenant le script :</p>
+        <div class="code-block" data-animate>
+          <div class="code-header">
+            <span class="lang-badge"><i class="fa-brands fa-windows"></i> PowerShell</span>
+            <button class="copy-btn"><i class="fa-regular fa-copy"></i> Copier</button>
+          </div>
+          <pre><code>cd "$env:USERPROFILE\Desktop\Note de Service"
+Set-ExecutionPolicy -Scope Process Bypass
+.\NS1_Annuaire_AD.ps1</code></pre>
+        </div>
+
+        <div class="callout danger" data-animate>
+          <div class="callout__icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <div class="callout__body">
+            <div class="callout__title">Erreur 3 — Le terme .\NS1_Annuaire_AD.ps1 n'est pas reconnu</div>
+            <p><strong>Cause :</strong> La console était ouverte dans <code>C:\Users\Administrateur.CONDE</code> au lieu du dossier du script.<br />
+            <strong>Solution :</strong> Se placer dans le bon répertoire avec <code>cd</code> avant l'exécution.</p>
+          </div>
+        </div>
+
+        <p data-animate>Le script crée automatiquement :</p>
+        <ul data-animate>
+          <li>Les <strong>OU du schéma logique</strong> (une par service avec <em>Utilisateurs</em>, <em>Ordinateurs</em>, <em>Groupes</em>, plus <em>Serveurs</em>, <em>Postes</em> et <em>Groupes</em>)</li>
+          <li>Les <strong>groupes globaux</strong> (<code>GG_Tous_Agents</code>, <code>GG_Responsables</code>, <code>GG_Informaticiens</code>, <code>GG_RH</code>, <code>GG_Elus</code>, <code>GG_Acces_Distant</code>, <code>GG_Stagiaires</code>, et deux groupes par service)</li>
+          <li>Les <strong>63 utilisateurs</strong>, <strong>63 ordinateurs</strong> et un compte stagiaire temporaire</li>
+        </ul>
+
+        <h3 data-animate>Règles de gestion appliquées</h3>
+        <div class="table-responsive" data-animate>
+          <table>
+            <thead>
+              <tr><th>Règle du cahier des charges</th><th>Mise en œuvre</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Complexité des mots de passe</td><td>Stratégie : complexité activée, 8 caractères minimum</td></tr>
+              <tr><td>Mot de passe géré par l'utilisateur</td><td>Changement obligatoire à la première connexion</td></tr>
+              <tr><td>Comptes permanents, stagiaires temporaires</td><td>Compte <code>stagiaire-si-01</code> avec date d'expiration</td></tr>
+              <tr><td>Agents limités à 8h–20h</td><td>Attribut des horaires d'accès (agents uniquement)</td></tr>
+              <tr><td>Responsables et informaticiens sans limite</td><td>Aucune restriction d'horaires</td></tr>
+              <tr><td>Accès distant responsables et élus</td><td>Groupe <code>GG_Acces_Distant</code> dans les Utilisateurs du Bureau à distance</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p data-animate><strong>Vérification du nombre d'objets créés :</strong></p>
+        <div class="code-block" data-animate>
+          <div class="code-header">
+            <span class="lang-badge"><i class="fa-brands fa-windows"></i> PowerShell</span>
+            <button class="copy-btn"><i class="fa-regular fa-copy"></i> Copier</button>
+          </div>
+          <pre><code>(Get-ADUser -Filter "SamAccountName -like 'CDE-*'").Count
+(Get-ADComputer -Filter "Name -like 'CDE-*'").Count</code></pre>
+        </div>
+
+        <h2 data-animate>3.5 IP fixe, DNS et DHCP</h2>
+        <p data-animate>Configuration de l'IP fixe du serveur et isolation DNS/routage de la carte NAT :</p>
+        <div class="code-block" data-animate>
+          <div class="code-header">
+            <span class="lang-badge"><i class="fa-brands fa-windows"></i> PowerShell</span>
+            <button class="copy-btn"><i class="fa-regular fa-copy"></i> Copier</button>
+          </div>
+          <pre><code>New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 172.33.99.10 -PrefixLength 24 -DefaultGateway 172.33.99.1
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 127.0.0.1
+Remove-NetRoute -InterfaceAlias "Ethernet" -DestinationPrefix "0.0.0.0/0" -Confirm:$false
+Set-DnsClient -InterfaceAlias "Ethernet 2" -RegisterThisConnectionsAddress $false
+Add-DnsServerForwarder -IPAddress 8.8.8.8</code></pre>
+        </div>
+
+        <p data-animate>Installation du rôle DHCP et création des 14 étendues (de <code>.20</code> à <code>.254</code>, passerelle <code>.1</code>, DNS <code>172.33.99.10</code>) :</p>
+        <div class="code-block" data-animate>
+          <div class="code-header">
+            <span class="lang-badge"><i class="fa-brands fa-windows"></i> PowerShell</span>
+            <button class="copy-btn"><i class="fa-regular fa-copy"></i> Copier</button>
+          </div>
+          <pre><code>Install-WindowsFeature DHCP -IncludeManagementTools
+Add-DhcpServerInDC -DnsName "$env:COMPUTERNAME.conde.local" -IPAddress 172.33.99.10
+Get-DhcpServerv4Scope | Select-Object Name, ScopeId, State</code></pre>
+        </div>
+
+        <p data-animate>Création de l'enregistrement DNS pour l'intranet :</p>
+        <div class="code-block" data-animate>
+          <div class="code-header">
+            <span class="lang-badge"><i class="fa-brands fa-windows"></i> PowerShell</span>
+            <button class="copy-btn"><i class="fa-regular fa-copy"></i> Copier</button>
+          </div>
+          <pre><code>Add-DnsServerResourceRecordA -ZoneName "conde.local" -Name "intranet" -IPv4Address 172.33.99.12
+nslookup intranet.conde.local</code></pre>
+        </div>
+
+        <div class="callout warning" data-animate>
+          <div class="callout__icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+          <div class="callout__body">
+            <div class="callout__title">Erreurs 4 &amp; 5 — Binding DHCP (87) et ResourceExists (9711)</div>
+            <p><strong>Erreur 4 :</strong> <code>Set-DhcpServerv4Binding</code> échoue car le DHCP Windows ne se lie qu'aux cartes à IP fixe (la carte NAT étant en DHCP). Aucune action requise : le service n'écoute déjà que sur le réseau interne.<br />
+            <strong>Erreur 5 :</strong> <code>ResourceExists (9711)</code> indique que l'enregistrement <code>intranet</code> existait déjà. Vérification avec <code>Get-DnsServerResourceRecord -ZoneName "conde.local" -Name "intranet"</code> (pointe bien vers <code>172.33.99.12</code>).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════
+           4. NS2 : SERVEUR WEB INTRANET
+      ═══════════════════════════════════════════════════ -->
+      <section id="ns2" class="content-section">
+        <div class="page-header" data-animate>
+          <div class="page-header__label">Note de service NS2</div>
+          <h1>Serveur web intranet (Packet Tracer)</h1>
+          <p>Mise à disposition d'un portail web interne accessible à l'ensemble des agents depuis n'importe quel service municipal.</p>
+        </div>
+
+        <div class="page-tags" data-animate>
+          <span class="page-tag">Cisco 3560</span>
+          <span class="page-tag">Routage inter-VLAN</span>
+          <span class="page-tag">DHCP Relay</span>
+          <span class="page-tag">HTTP / DNS</span>
+        </div>
+
+        <h2 data-animate>Étapes de déploiement</h2>
+        <ol data-animate>
+          <li><strong>Commutateur central Cisco 3560 :</strong> création des VLAN 10 à 140, configuration des interfaces SVI avec les passerelles <code>.1</code> et <code>ip helper-address 172.33.99.10</code>, activation de <code>ip routing</code>, affectation des ports d'accès et liaison trunk vers le second commutateur (fichier <code>NS1_NS2_DHCP_et_Cisco.txt</code>, partie B).</li>
+          <li><strong>Serveur DHCP/DNS de la maquette :</strong> IP <code>172.33.99.10</code> avec un pool DHCP configuré par VLAN.</li>
+          <li><strong>Serveur web intranet :</strong> IP <code>172.33.99.12</code>, passerelle <code>172.33.99.1</code>, service HTTP activé avec la page <code>index.html</code> « Intranet de la mairie ».</li>
+          <li><strong>Résolution DNS :</strong> enregistrement de type A <code>intranet.conde.local</code> pointant vers <code>172.33.99.12</code>.</li>
+          <li><strong>Validation :</strong> depuis un poste client de chaque VLAN, récupération automatique d'une IP en DHCP puis accès navigateur sur <code>http://intranet.conde.local</code>.</li>
+        </ol>
+
+        <div class="callout info" data-animate>
+          <div class="callout__icon"><i class="fa-solid fa-camera"></i></div>
+          <div class="callout__body">
+            <div class="callout__title">Preuves de fonctionnement à fournir</div>
+            <p>Configuration des VLAN sur le commutateur, bail DHCP obtenu sur un PC client, et affichage de la page intranet depuis plusieurs services distincts.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════
+           5. NS4 : SITE WEB PUBLIC EN DMZ
+      ═══════════════════════════════════════════════════ -->
+      <section id="ns4" class="content-section">
+        <div class="page-header" data-animate>
+          <div class="page-header__label">Note de service NS4</div>
+          <h1>Site web public en DMZ (Packet Tracer)</h1>
+          <p>Hébergement d'un site web ouvert sur Internet dans une zone démilitarisée (DMZ) isolée du réseau interne, avec répartition de charge et filtrage strict des flux.</p>
+        </div>
+
+        <div class="page-tags" data-animate>
+          <span class="page-tag">DMZ</span>
+          <span class="page-tag">Architecture 3 tiers</span>
+          <span class="page-tag">NAT Rotary</span>
+          <span class="page-tag">ACL Cisco</span>
+        </div>
+
+        <h2 data-animate>Plan d'adressage de la DMZ</h2>
+        <div class="table-responsive" data-animate>
+          <table>
+            <thead>
+              <tr><th>Élément</th><th>Adresse</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Réseau DMZ</td><td><code>172.33.110.0/24</code> (passerelle <code>.1</code>)</td></tr>
+              <tr><td>Serveur Web 1 / Serveur Web 2</td><td><code>172.33.110.10</code> / <code>172.33.110.11</code></td></tr>
+              <tr><td>Serveur de données (SQL)</td><td><code>172.33.110.20</code></td></tr>
+              <tr><td>Adresse publique du site</td><td><code>203.0.113.100</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 data-animate>Architecture et filtrage (R-CONDE)</h2>
+        <p data-animate>Configuration centralisée sur le routeur de bordure <strong>R-CONDE</strong> (fichier <code>NS4_DMZ_Web_PacketTracer.txt</code>) :</p>
+        <ul data-animate>
+          <li><strong>NAT rotary :</strong> répartition de charge (round-robin) du trafic entrant sur <code>203.0.113.100</code> entre les deux serveurs web.</li>
+          <li><strong>ACL <code>WAN-IN</code> :</strong> depuis Internet, seuls les flux <strong>HTTP</strong> et <strong>HTTPS</strong> vers le site public sont autorisés.</li>
+          <li><strong>ACL <code>LAN-IN</code> :</strong> seul le <strong>VLAN 40 (informatique)</strong> est autorisé à joindre le serveur SQL en <code>TCP 1433</code>.</li>
+          <li><strong>ACL <code>DMZ-IN</code> :</strong> la DMZ ne peut initier aucune connexion vers le réseau interne (LAN).</li>
+        </ul>
+
+        <h2 data-animate>Plan de tests et validation</h2>
+        <div class="table-responsive" data-animate>
+          <table>
+            <thead>
+              <tr><th>Scénario de test</th><th>Résultat attendu</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Deux serveurs actifs</strong></td>
+                <td>Les pages « Serveur Web 1 » et « Serveur Web 2 » s'affichent en alternance</td>
+              </tr>
+              <tr>
+                <td><strong>Panne d'un serveur</strong></td>
+                <td>Le site reste joignable via le second serveur (une requête sur deux peut échouer)</td>
+              </tr>
+              <tr>
+                <td><strong>Filtrage ACL</strong></td>
+                <td>Internet → SQL refusé ; VLAN 40 → SQL (TCP 1433) accepté ; autres VLANs refusés</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout warning" data-animate>
+          <div class="callout__icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <div class="callout__body">
+            <div class="callout__title">Limites de Packet Tracer à signaler</div>
+            <p>Packet Tracer n'intègre pas de véritable moteur SQL (la liaison web → données est simulée par un paquet TCP 1433), et le NAT rotary ne dispose pas de sonde de santé (<em>health check</em>) permettant de retirer automatiquement un serveur en panne.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════
+           6. NS5 : STOCKAGE
+      ═══════════════════════════════════════════════════ -->
+      <section id="ns5" class="content-section">
+        <div class="page-header" data-animate>
+          <div class="page-header__label">Note de service NS5</div>
+          <h1>Stockage et partages SMB</h1>
+          <p>Déploiement automatisé d'un espace commun et de 63 espaces personnels avec contrôle d'accès NTFS fin et montage automatique du lecteur réseau <code>H:</code>.</p>
+        </div>
+
+        <div class="page-tags" data-animate>
+          <span class="page-tag">SMB</span>
+          <span class="page-tag">NTFS</span>
+          <span class="page-tag">Access-Based Enumeration</span>
+          <span class="page-tag">DFS (Perspectives)</span>
+        </div>
+
+        <h2 data-animate>Exigences et exécution du script</h2>
+        <p data-animate>L'espace commun doit être consultable par tous les agents mais modifiable uniquement par les RH et l'informatique. Chaque utilisateur dispose en plus d'un dossier personnel accessible uniquement par lui-même et le service informatique.</p>
+
+        <div class="code-block" data-animate>
+          <div class="code-header">
+            <span class="lang-badge"><i class="fa-brands fa-windows"></i> PowerShell</span>
+            <button class="copy-btn"><i class="fa-regular fa-copy"></i> Copier</button>
+          </div>
+          <pre><code>cd "$env:USERPROFILE\Desktop\Note de Service"
+.\NS5_Stockage.ps1</code></pre>
+        </div>
+
+        <p data-animate>Le script crée <code>C:\Partages\Commun</code> et <code>C:\Partages\Personnel</code> (63 dossiers utilisateurs), applique les permissions NTFS et associe le lecteur <code>H:</code> à chaque compte Active Directory.</p>
+
+        <div class="callout danger" data-animate>
+          <div class="callout__icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <div class="callout__body">
+            <div class="callout__title">Erreur 6 — New-SmbShare échoue (erreur 1332)</div>
+            <p><strong>Cause :</strong> Le script référençait le groupe anglais <code>Everyone</code>, qui se nomme <code>Tout le monde</code> sur Windows Server en français.<br />
+            <strong>Solution :</strong> Résoudre dynamiquement le nom local du groupe grâce à son SID universel <code>S-1-1-0</code>.</p>
+          </div>
+        </div>
+
+        <div class="code-block" data-animate>
+          <div class="code-header">
+            <span class="lang-badge"><i class="fa-brands fa-windows"></i> PowerShell</span>
+            <button class="copy-btn"><i class="fa-regular fa-copy"></i> Copier</button>
+          </div>
+          <pre><code>$tous = (New-Object Security.Principal.SecurityIdentifier "S-1-1-0").Translate([Security.Principal.NTAccount]).Value
+New-SmbShare -Name "Commun" -Path "C:\Partages\Commun" -FullAccess $tous -FolderEnumerationMode AccessBased
+New-SmbShare -Name 'Perso$' -Path "C:\Partages\Personnel" -FullAccess $tous -FolderEnumerationMode AccessBased</code></pre>
+        </div>
+
+        <h2 data-animate>Vérification des partages et droits NTFS</h2>
+        <div class="code-block" data-animate>
+          <div class="code-header">
+            <span class="lang-badge"><i class="fa-brands fa-windows"></i> PowerShell</span>
+            <button class="copy-btn"><i class="fa-regular fa-copy"></i> Copier</button>
+          </div>
+          <pre><code>Get-SmbShare | Select Name, Path
+icacls C:\Partages\Commun
+icacls "C:\Partages\Personnel\CDE-DG-SEC-01"</code></pre>
+        </div>
+
+        <div class="callout success" data-animate>
+          <div class="callout__icon"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="callout__body">
+            <div class="callout__title">Résultat vérifié</div>
+            <p>Sur <code>Commun</code> : <code>GG_Tous_Agents</code> en lecture seule, <code>GG_RH</code> et <code>GG_Informaticiens</code> en modification. Dans un dossier personnel : uniquement l'utilisateur concerné, <code>GG_Informaticiens</code>, <code>SYSTEM</code> et les administrateurs.</p>
+          </div>
+        </div>
+
+        <div class="callout warning" data-animate>
+          <div class="callout__icon"><i class="fa-solid fa-scale-balanced"></i></div>
+          <div class="callout__body">
+            <div class="callout__title">Point de vigilance (NS1 vs NS5)</div>
+            <p>La règle de gestion NS1 donnait aux responsables l'accès aux espaces de leur service, alors que NS5 interdit l'accès à toute tierce personne. Le script applique la politique la plus stricte (NS5) via la variable <code>$AccesResponsables = $false</code>.</p>
+          </div>
+        </div>
+
+        <h2 data-animate>Évolution prévue : Haute disponibilité (DFS)</h2>
+        <p data-animate>Dans un second temps, la mise en place de <strong>DFS Namespace</strong> et <strong>DFS Replication</strong> entre deux serveurs de fichiers permettra un accès unifié via <code>\\conde.local\Public</code>. Cette brique nécessite une seconde VM Windows Server clonée et jointe au domaine.</p>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════
+           7. RÉCAPITULATIF DES ERREURS
+      ═══════════════════════════════════════════════════ -->
+      <section id="erreurs" class="content-section">
+        <div class="page-header" data-animate>
+          <div class="page-header__label">Dépannage &amp; Retour d'expérience</div>
+          <h1>Récapitulatif des erreurs résolues</h1>
+          <p>Synthèse des 6 incidents techniques rencontrés durant le déploiement, avec leur cause racine et la remédiation appliquée.</p>
+        </div>
+
+        <div class="table-responsive" data-animate>
+          <table>
+            <thead>
+              <tr><th>Erreur rencontrée</th><th>Cause identifiée</th><th>Solution appliquée</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Nom NetBIOS déjà utilisé</strong></td>
+                <td>Nom du serveur identique au nom NetBIOS du domaine</td>
+                <td>Renommer le NetBIOS du domaine en <code>ADCONDE</code></td>
+              </tr>
+              <tr>
+                <td><strong>Redémarrage en attente</strong></td>
+                <td>Changement de rôle précédent non finalisé</td>
+                <td>Redémarrer le serveur puis relancer la promotion AD</td>
+              </tr>
+              <tr>
+                <td><strong>Script non reconnu</strong></td>
+                <td>Mauvais répertoire courant dans PowerShell</td>
+                <td>Se positionner dans le dossier du script avec <code>cd</code></td>
+              </tr>
+              <tr>
+                <td><strong>Binding DHCP (87)</strong></td>
+                <td>Carte NAT configurée en DHCP</td>
+                <td>Aucune action requise : DHCP déjà limité à la carte interne</td>
+              </tr>
+              <tr>
+                <td><strong>ResourceExists (9711)</strong></td>
+                <td>Enregistrement DNS déjà présent dans la zone</td>
+                <td>Vérifier qu'il pointe bien vers <code>172.33.99.12</code></td>
+              </tr>
+              <tr>
+                <td><strong>New-SmbShare (1332)</strong></td>
+                <td>Groupe « Everyone » introuvable sur Windows FR</td>
+                <td>Résoudre le groupe via son SID universel <code>S-1-1-0</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════
+           8. COMPÉTENCES & CAPTURES
+      ═══════════════════════════════════════════════════ -->
+      <section id="bilan" class="content-section">
+        <div class="page-header" data-animate>
+          <div class="page-header__label">Référentiel BTS SIO SISR</div>
+          <h1>Compétences et preuves</h1>
+          <p>Correspondance entre les tâches techniques réalisées sur le projet et les blocs de compétences du BTS SIO option SISR.</p>
+        </div>
+
+        <h2 data-animate>Compétences mobilisées</h2>
+        <div class="comp-grid" data-animate>
+          <div class="comp-card">
+            <span class="comp-card__code">B1.1</span>
+            <div class="comp-card__title">Gérer le patrimoine informatique</div>
+            <div class="comp-card__desc">Recensement des ressources numériques : 63 postes inventoriés, charte de nommage normalisée et intégration des 63 ordinateurs dans Active Directory.</div>
+          </div>
+          <div class="comp-card">
+            <span class="comp-card__code">B1.3</span>
+            <div class="comp-card__title">Développer la présence &amp; les habilitations</div>
+            <div class="comp-card__desc">Mise en place des niveaux d'habilitation : groupes globaux, droits NTFS, Access-Based Enumeration, restrictions horaires et accès distant sécurisé.</div>
+          </div>
+          <div class="comp-card">
+            <span class="comp-card__code">B1.4</span>
+            <div class="comp-card__title">Assurer la continuité de service</div>
+            <div class="comp-card__desc">Répartition de charge web en DMZ (NAT rotary), tests de tolérance aux pannes et conception de la réplication DFS pour le stockage.</div>
+          </div>
+        </div>
+
+        <h2 data-animate>Captures de validation à intégrer</h2>
+        <p data-animate>Les captures d'écran correspondantes sont destinées au dossier <code>captures/</code> du dépôt GitHub :</p>
+        <ul class="checklist" data-animate>
+          <li><i class="fa-solid fa-circle-check"></i><span>Erreurs NetBIOS et redémarrage, puis validation <code>Get-ADDomain</code></span></li>
+          <li><i class="fa-solid fa-circle-check"></i><span>Arborescence des OU, groupes Active Directory et horaires d'accès d'un agent</span></li>
+          <li><i class="fa-solid fa-circle-check"></i><span>Étendues DHCP créées et résolution <code>nslookup intranet.conde.local</code></span></li>
+          <li><i class="fa-solid fa-circle-check"></i><span>Sorties de <code>Get-SmbShare</code> et des deux vérifications <code>icacls</code></span></li>
+          <li><i class="fa-solid fa-circle-check"></i><span>Packet Tracer : configuration VLAN, pages web intranet et site public, tests de panne et de filtrage ACL</span></li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- ░░ FOOTER ░░ -->
+    <footer class="main-footer">
+      <div>
+        <span class="main-footer__name">Ayoub Houraoui</span>
+        <span class="main-footer__sub"> · Projet SIO-Mairie Condé en Normandie · BTS SIO SISR · Caen</span>
+      </div>
+      <span class="main-footer__copy">© 2026</span>
+    </footer>
+  </div><!-- /content-wrapper -->
+
+  <script src="js/app.js"></script>
+</body>
+</html>
